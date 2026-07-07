@@ -1,0 +1,155 @@
+<%- include('partials/head', { title: title }) %>
+  <body data-page="frota">
+    <%- include('partials/header', { page: page }) %>
+
+    <main>
+      <section class="page-hero compact-hero">
+        <span class="eyebrow"><i class="fa-solid fa-car"></i> Frota completa</span>
+        <h1>Escolha o veículo ideal</h1>
+        <p>
+          Pesquise por modelo, compare categorias e abra os detalhes técnicos de
+          cada carro antes de finalizar a reserva.
+        </p>
+      </section>
+
+      <section class="filtros-frota card-elevado" aria-label="Filtros da frota">
+        <div class="input-icon">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input id="pesquisaFrota" type="search" placeholder="Buscar por modelo, categoria ou marca..." />
+        </div>
+        <div class="sort-actions" aria-label="Ordenação da frota">
+          <button type="button" class="btn-chip ativo" data-sort="nome">Nome</button>
+          <button type="button" class="btn-chip" data-sort="preco">Preço</button>
+          <button type="button" class="btn-chip" data-sort="categoria">Categoria</button>
+        </div>
+      </section>
+
+      <section id="gridFrota" class="grid-frota">
+        <article
+          class="card-veiculo card-elevado"
+          data-nome="Fiat Argo"
+          data-categoria="Econômico"
+          data-preco="45"
+          data-motor="1.0 Firefly"
+          data-consumo="13,5 km/l na cidade"
+          data-portas="4 portas"
+          data-transmissao="Manual"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=900&q=80"
+            alt="Fiat Argo"
+          />
+          <div class="conteudo-veiculo">
+            <div class="card-topo">
+              <span class="tag-categoria">Econômico</span>
+              <strong class="preco-diaria">R$ 45/dia</strong>
+            </div>
+            <h2>Fiat Argo</h2>
+            <p class="descricao">Ágil, econômico e perfeito para o trânsito urbano.</p>
+            <div class="acoes-card">
+              <a href="/reserva" class="btn-primario btn-alugar">Reservar</a>
+              <button type="button" class="btn-secundario btn-detalhes">Ver detalhes</button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="card-veiculo card-elevado"
+          data-nome="Jeep Compass"
+          data-categoria="SUV"
+          data-preco="95"
+          data-motor="2.0 Flex"
+          data-consumo="10,2 km/l na estrada"
+          data-portas="4 portas"
+          data-transmissao="Automática"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80"
+            alt="Jeep Compass"
+          />
+          <div class="conteudo-veiculo">
+            <div class="card-topo">
+              <span class="tag-categoria">SUV</span>
+              <strong class="preco-diaria">R$ 95/dia</strong>
+            </div>
+            <h2>Jeep Compass</h2>
+            <p class="descricao">Espaço e conforto para viagens longas com a família.</p>
+            <div class="acoes-card">
+              <a href="/reserva" class="btn-primario btn-alugar">Reservar</a>
+              <button type="button" class="btn-secundario btn-detalhes">Ver detalhes</button>
+            </div>
+          </div>
+        </article>
+
+        <article
+          class="card-veiculo card-elevado"
+          data-nome="BMW 320i"
+          data-categoria="Executivo"
+          data-preco="180"
+          data-motor="2.0 TwinPower Turbo"
+          data-consumo="12 km/l na estrada"
+          data-portas="4 portas"
+          data-transmissao="Automática esportiva"
+        >
+          <img
+            src="https://images.unsplash.com/photo-1555215695-3004980ad54e?auto=format&fit=crop&w=900&q=80"
+            alt="BMW 320i"
+          />
+          <div class="conteudo-veiculo">
+            <div class="card-topo">
+              <span class="tag-categoria">Executivo</span>
+              <strong class="preco-diaria">R$ 180/dia</strong>
+            </div>
+            <h2>BMW 320i</h2>
+            <p class="descricao">Tecnologia, elegância e desempenho premium.</p>
+            <div class="acoes-card">
+              <a href="/reserva" class="btn-primario btn-alugar">Reservar</a>
+              <button type="button" class="btn-secundario btn-detalhes">Ver detalhes</button>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <p id="mensagemFrotaVazia" class="empty-state oculto">
+        Nenhum veículo encontrado para essa busca.
+      </p>
+    </main>
+
+    <div id="modalDetalhes" class="modal-overlay" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitulo">
+        <button type="button" class="modal-close" aria-label="Fechar detalhes">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span id="modalCategoria" class="tag-categoria"></span>
+        <h2 id="modalTitulo"></h2>
+        <p id="modalPreco" class="modal-price"></p>
+        <div class="spec-grid">
+          <div>
+            <i class="fa-solid fa-gauge-high"></i>
+            <span>Motor</span>
+            <strong id="modalMotor"></strong>
+          </div>
+          <div>
+            <i class="fa-solid fa-gas-pump"></i>
+            <span>Consumo</span>
+            <strong id="modalConsumo"></strong>
+          </div>
+          <div>
+            <i class="fa-solid fa-door-open"></i>
+            <span>Portas</span>
+            <strong id="modalPortas"></strong>
+          </div>
+          <div>
+            <i class="fa-solid fa-gears"></i>
+            <span>Transmissão</span>
+            <strong id="modalTransmissao"></strong>
+          </div>
+        </div>
+        <a href="/reserva" class="btn-primario modal-reserva">Reservar este veículo</a>
+      </div>
+    </div>
+
+    <%- include('partials/footer') %>
+    <script src="/js/frota.js"></script>
+  </body>
+</html>

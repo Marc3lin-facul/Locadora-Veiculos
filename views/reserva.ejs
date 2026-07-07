@@ -1,0 +1,61 @@
+<%- include('partials/head', { title: title }) %>
+  <body data-page="reserva">
+    <%- include('partials/header', { page: page }) %>
+
+    <main>
+      <section class="page-hero compact-hero">
+        <span class="eyebrow"><i class="fa-solid fa-calendar-plus"></i> Nova reserva</span>
+        <h1>Solicitar aluguel de veículo</h1>
+        <p>Preencha os dados, calcule as diárias em tempo real e salve a reserva no navegador.</p>
+      </section>
+
+      <section class="form-layout">
+        <form id="formReserva" class="card-elevado form-card">
+          <label for="nome">Nome completo do cliente</label>
+          <input type="text" id="nome" required placeholder="Ex: João Silva" />
+
+          <label for="carro">Selecione o modelo</label>
+          <select id="carro" required>
+            <option value="" data-preco="0">-- Escolha um carro --</option>
+            <option value="Fiat Argo (Econômico)" data-preco="45">Fiat Argo - R$ 45 / diária</option>
+            <option value="Jeep Compass (SUV)" data-preco="95">Jeep Compass - R$ 95 / diária</option>
+            <option value="BMW 320i (Executivo)" data-preco="180">BMW 320i - R$ 180 / diária</option>
+          </select>
+
+          <div class="form-grid-duplo">
+            <div>
+              <label for="dataLevantamento">Data de retirada</label>
+              <input type="date" id="dataLevantamento" required />
+            </div>
+            <div>
+              <label for="dataDevolucao">Data de devolução</label>
+              <input type="date" id="dataDevolucao" required />
+            </div>
+          </div>
+
+          <div id="resumoValores" class="resumo-valores">
+            <p>Total de dias: <span id="totalDias">0</span></p>
+            <p>Valor total estimado: <strong id="valorTotal">R$ 0,00</strong></p>
+          </div>
+
+          <button type="submit" class="btn-primario btn-formulario">
+            Confirmar e guardar reserva
+          </button>
+        </form>
+
+        <aside class="card-elevado dica-card">
+          <i class="fa-solid fa-shield-heart"></i>
+          <h2>Reserva segura</h2>
+          <p>
+            Os dados ficam salvos no LocalStorage do navegador para atender ao
+            requisito do trabalho. A tela de gestão permite filtrar, editar e remover
+            os registros cadastrados.
+          </p>
+        </aside>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+    <script src="/js/reserva.js"></script>
+  </body>
+</html>

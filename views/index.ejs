@@ -1,0 +1,104 @@
+<%- include('partials/head', { title: title }) %>
+  <body data-page="home">
+    <%- include('partials/header', { page: page }) %>
+
+    <main>
+      <% if (campanhaAtiva) { %>
+      <section class="hero hero-promocional">
+        <div class="hero-content">
+          <span class="eyebrow"><i class="fa-solid fa-bolt"></i> Promoção de inauguração</span>
+          <h1>Alugue seu carro online em poucos cliques</h1>
+          <p>
+            Reserve qualquer veículo hoje e ganhe <strong>10% de desconto</strong>
+            no valor total das diárias. Processo rápido, visual moderno e controle
+            completo das reservas.
+          </p>
+          <div class="hero-actions">
+            <a href="/reserva" class="btn-primario">Aproveitar desconto</a>
+            <a href="/frota" class="btn-fantasma">Conhecer frota</a>
+          </div>
+        </div>
+      </section>
+      <% } else { %>
+      <section class="hero hero-padrao">
+        <div class="hero-content">
+          <span class="eyebrow"><i class="fa-solid fa-route"></i> Viagens, trabalho e rotina</span>
+          <h1>O carro certo para cada momento</h1>
+          <p>
+            Consulte modelos, calcule diárias e gerencie suas reservas sem papelada.
+          </p>
+          <a href="/reserva" class="btn-primario">Fazer orçamento</a>
+        </div>
+      </section>
+      <% } %>
+
+      <section class="stats-section" aria-label="Números da Locadora Digital">
+        <article class="stat-card">
+          <i class="fa-solid fa-calendar-check"></i>
+          <strong data-counter="350">0</strong>
+          <span>reservas realizadas</span>
+        </article>
+        <article class="stat-card">
+          <i class="fa-solid fa-car-side"></i>
+          <strong data-counter="80">0</strong>
+          <span>veículos disponíveis</span>
+        </article>
+        <article class="stat-card">
+          <i class="fa-solid fa-star"></i>
+          <strong data-counter="98">0</strong>
+          <span>% de aprovação</span>
+        </article>
+      </section>
+
+      <section class="intro-section">
+        <div>
+          <span class="eyebrow">Sistema prático</span>
+          <h2>Aluguel de carros sem burocracia</h2>
+        </div>
+        <p>
+          A Locadora Digital foi criada para resolver o problema da lentidão na
+          hora de alugar veículos. Pelo sistema, o cliente calcula o valor das
+          diárias em tempo real, salva a reserva no LocalStorage e acompanha tudo
+          em uma tabela dinâmica com filtros e ações de edição.
+        </p>
+      </section>
+
+      <section class="destaques-home">
+        <div class="section-heading">
+          <span class="eyebrow">Destaques</span>
+          <h2>Categorias mais procuradas</h2>
+        </div>
+
+        <div class="grid-categorias">
+          <article class="categoria-card card-elevado">
+            <img
+              src="https://images.unsplash.com/photo-1541899481282-d53bffe3c35d?auto=format&fit=crop&w=900&q=80"
+              alt="Carro econômico na estrada"
+            />
+            <div>
+              <span class="tag-categoria">Econômico</span>
+              <h3>Econômicos</h3>
+              <p>Ideais para o dia a dia, com baixo consumo e fácil direção.</p>
+              <a href="/frota" class="link-card">Ver opções <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>
+
+          <article class="categoria-card card-elevado">
+            <img
+              src="https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=900&q=80"
+              alt="SUV moderno em estrada"
+            />
+            <div>
+              <span class="tag-categoria">SUV</span>
+              <h3>SUVs robustos</h3>
+              <p>Espaço e conforto para viagens em família ou grupos maiores.</p>
+              <a href="/frota" class="link-card">Ver opções <i class="fa-solid fa-arrow-right"></i></a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+  </body>
+</html>

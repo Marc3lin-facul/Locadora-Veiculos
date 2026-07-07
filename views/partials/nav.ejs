@@ -1,0 +1,22 @@
+<nav class="main-nav" aria-label="Navegação principal">
+  <a href="/" class="nav-link <%= page === 'home' ? 'ativo' : '' %>">
+    <i class="fa-solid fa-house"></i>
+    <span>Home</span>
+  </a>
+  <a href="/frota" class="nav-link <%= page === 'frota' ? 'ativo' : '' %>">
+    <i class="fa-solid fa-car"></i>
+    <span>Frota</span>
+  </a>
+  <a href="/reserva" class="nav-link <%= page === 'reserva' ? 'ativo' : '' %>">
+    <i class="fa-solid fa-calendar-check"></i>
+    <span>Reservas</span>
+  </a>
+  <a href="/gestao" class="nav-link <%= page === 'gestao' ? 'ativo' : '' %>">
+    <i class="fa-solid fa-table-list"></i>
+    <span>Gestão</span>
+  </a>
+  <a href="/sobre" class="nav-link <%= page === 'sobre' ? 'ativo' : '' %>">
+    <i class="fa-solid fa-circle-info"></i>
+    <span>Sobre</span>
+  </a>
+</nav>

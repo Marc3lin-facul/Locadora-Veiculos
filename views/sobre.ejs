@@ -1,0 +1,118 @@
+<%- include('partials/head', { title: title }) %>
+  <body data-page="sobre">
+    <%- include('partials/header', { page: page }) %>
+
+    <main>
+      <section class="page-hero sobre-hero">
+        <div>
+          <span class="eyebrow"><i class="fa-solid fa-circle-info"></i> Sobre nós</span>
+          <h1>Uma locadora digital feita para simplificar reservas</h1>
+          <p>
+            A Locadora Digital é um projeto escolar com utilidade prática: simular
+            uma plataforma de aluguel de carros com navegação, formulários, tabela
+            dinâmica e recursos modernos de interface.
+          </p>
+        </div>
+      </section>
+
+      <section class="sobre-grid">
+        <article class="card-elevado sobre-card">
+          <img
+            src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80"
+            alt="Equipe trabalhando em escritório moderno"
+          />
+          <div>
+            <span class="eyebrow">Missão</span>
+            <h2>Digitalizar reservas com clareza</h2>
+            <p>
+              Nossa missão é transformar um processo que costuma ser lento em uma
+              experiência simples, visual e organizada, mantendo o controle das
+              reservas no próprio navegador.
+            </p>
+          </div>
+        </article>
+
+        <article class="card-elevado valores-card">
+          <span class="eyebrow">Valores</span>
+          <h2>O que guia o projeto</h2>
+          <ul class="lista-valores">
+            <li><i class="fa-solid fa-check"></i> Interface limpa e responsiva</li>
+            <li><i class="fa-solid fa-check"></i> Código organizado com partials EJS</li>
+            <li><i class="fa-solid fa-check"></i> Funcionalidade real com LocalStorage</li>
+            <li><i class="fa-solid fa-check"></i> Experiência do usuário sem alertas nativos</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="team-section">
+        <div class="section-heading">
+          <span class="eyebrow">Equipe</span>
+          <h2>Atendimento e tecnologia</h2>
+        </div>
+        <div class="team-grid">
+          <article class="team-card card-elevado">
+            <img
+              src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=600&q=80"
+              alt="Pessoa do atendimento da locadora"
+            />
+            <h3>Atendimento</h3>
+            <p>Suporte ao cliente, reservas e dúvidas sobre veículos.</p>
+          </article>
+          <article class="team-card card-elevado">
+            <img
+              src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=600&q=80"
+              alt="Pessoa responsável por tecnologia"
+            />
+            <h3>Tecnologia</h3>
+            <p>Organização do sistema, UX e melhoria contínua do projeto.</p>
+          </article>
+          <article class="team-card card-elevado">
+            <img
+              src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=600&q=80"
+              alt="Pessoa responsável pela frota"
+            />
+            <h3>Frota</h3>
+            <p>Cadastro, categorias e informações técnicas dos veículos.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="contato-mapa-grid">
+        <article class="secao-contato card-elevado">
+          <span class="eyebrow">Contato</span>
+          <h2>Fale conosco</h2>
+          <p>Dúvidas, críticas ou sugestões sobre o sistema? Envie uma mensagem para a equipe.</p>
+
+          <form id="formContato" action="#" method="POST">
+            <label for="nomeContato">Seu nome</label>
+            <input type="text" id="nomeContato" name="nomeContato" required placeholder="Ex: Maria Oliveira" />
+
+            <label for="emailContato">Seu e-mail</label>
+            <input type="email" id="emailContato" name="emailContato" required placeholder="Ex: maria@email.com" />
+
+            <label for="mensagemContato">Mensagem</label>
+            <textarea id="mensagemContato" name="mensagemContato" rows="5" required placeholder="Digite sua mensagem aqui..."></textarea>
+
+            <button type="submit" class="btn-primario btn-formulario">Enviar mensagem</button>
+          </form>
+        </article>
+
+        <article class="mapa-card card-elevado">
+          <span class="eyebrow">Localização</span>
+          <h2>Nosso ponto de atendimento</h2>
+          <div class="mapa-wrapper">
+            <iframe
+              title="Mapa do Rio de Janeiro"
+              src="https://www.google.com/maps?q=Rio%20de%20Janeiro%20RJ&output=embed"
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+            ></iframe>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+    <script src="/js/sobre.js"></script>
+  </body>
+</html>

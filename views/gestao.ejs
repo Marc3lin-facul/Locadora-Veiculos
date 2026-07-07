@@ -1,0 +1,48 @@
+<%- include('partials/head', { title: title }) %>
+  <body data-page="gestao">
+    <%- include('partials/header', { page: page }) %>
+
+    <main>
+      <section class="page-hero compact-hero">
+        <span class="eyebrow"><i class="fa-solid fa-table-list"></i> Painel administrativo</span>
+        <h1>Gestão central de reservas</h1>
+        <p>Consulte, filtre, edite e remova reservas renderizadas a partir do JSON salvo no LocalStorage.</p>
+      </section>
+
+      <section class="barra-ferramentas card-elevado">
+        <div class="input-icon">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="text"
+            id="campoFiltro"
+            placeholder="Filtrar por nome do cliente ou veículo..."
+          />
+        </div>
+        <a href="/reserva" class="btn-primario btn-adicionar">
+          <i class="fa-solid fa-plus"></i>
+          Nova reserva
+        </a>
+      </section>
+
+      <section class="tabela-container card-elevado">
+        <table id="tabelaReservas">
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Veículo escolhido</th>
+              <th>Retirada</th>
+              <th>Devolução</th>
+              <th>Dias</th>
+              <th>Total pago</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="corpoTabela"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <%- include('partials/footer') %>
+    <script src="/js/gestao.js"></script>
+  </body>
+</html>
